@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>教師節活動提案（提交版）｜教學影響力分享夜</title>
+  <style>
+    :root{
+      --bg: #FFF8F1;
+      --card: rgba(255,255,255,.86);
+      --ink: #1F2937;
+      --muted: #6B7280;
+      --line: rgba(31,41,55,.10);
+
+      --brand: #C2410C;      /* warm orange */
+      --brand2:#B45309;      /* amber */
+      --accent:#0EA5A4;      /* teal */
+      --accent2:#2563EB;     /* blue */
+      --good:#16A34A;
+
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+                   "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 500px at 10% 0%, rgba(194,65,12,.16), transparent 60%),
+        radial-gradient(900px 450px at 90% 10%, rgba(14,165,164,.14), transparent 55%),
+        radial-gradient(800px 380px at 70% 100%, rgba(37,99,235,.10), transparent 55%),
+        var(--bg);
+      line-height:1.75;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Top bar */
+    .topbar{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom: 18px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge strong{ color: var(--ink); font-weight: 700; }
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(31,41,55,.14);
+      background: rgba(255,255,255,.7);
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+      backdrop-filter: blur(10px);
+    }
+    .btn:hover{ border-color: rgba(31,41,55,.25); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(194,65,12,.18), rgba(14,165,164,.14));
+      border-color: rgba(194,65,12,.25);
+    }
+
+    /* Hero */
+    .hero{
+      position: relative;
+      background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.72));
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 20px;
+      overflow:hidden;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 820px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .actions{ justify-content:flex-start; }
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(194,65,12,.10);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 12px;
+      width: fit-content;
+    }
+    h1{
+      margin: 10px 0 8px;
+      font-size: 26px;
+      letter-spacing: .2px;
+      line-height: 1.25;
+    }
+    .subtitle{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta{
+      margin-top: 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,41,55,.10);
+      background: rgba(255,255,255,.6);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chip b{ color: var(--ink); }
+
+    /* Cards */
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+      padding: 18px 18px 16px;
+      position: relative;
+      overflow:hidden;
+    }
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: .2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .card p{ margin: 8px 0; color: var(--ink); }
+    .card .muted{ color: var(--muted); }
+    .hr{
+      height:1px;
+      background: var(--line);
+      margin: 12px 0;
+    }
+
+    ul{
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--ink);
+    }
+    li{ margin: 6px 0; }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(31,41,55,.12);
+      color: var(--muted);
+      background: rgba(255,255,255,.55);
+    }
+
+    .callout{
+      margin-top: 14px;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(14,165,164,.25);
+      background: linear-gradient(135deg, rgba(14,165,164,.10), rgba(37,99,235,.08));
+    }
+    .callout b{ color: var(--ink); }
+    .quote{
+      margin-top: 10px;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(194,65,12,.35);
+      background: rgba(194,65,12,.06);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Icons */
+    .ico{
+      width: 26px; height: 26px;
+      flex: 0 0 26px;
+      border-radius: 10px;
+      display:grid; place-items:center;
+      background: rgba(194,65,12,.10);
+      border: 1px solid rgba(194,65,12,.20);
+    }
+    .ico.teal{
+      background: rgba(14,165,164,.10);
+      border-color: rgba(14,165,164,.22);
+    }
+    .ico.blue{
+      background: rgba(37,99,235,.10);
+      border-color: rgba(37,99,235,.20);
+    }
+    .ico.green{
+      background: rgba(22,163,74,.10);
+      border-color: rgba(22,163,74,.20);
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 10px 28px rgba(0,0,0,.05);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Print */
+    @media print{
+      body{ background:white; }
+      .btn, .topbar .actions{ display:none !important; }
+      .hero, .card, footer{ box-shadow:none; }
+      .wrap{ max-width: 980px; padding: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="badge" aria-label="document-badge">
+        <span>📄</span>
+        <strong>教師節活動提案（提交版）</strong>
+        <span>｜教學影響力分享夜</span>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="window.print()">列印 / 匯出 PDF</button>
+        <button class="btn" onclick="copySummary()">複製摘要</button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Teacher’s Day • Proposal</div>
+          <h1>教師節顧問餐敘｜教學影響力分享夜</h1>
+          <p class="subtitle">
+            以「交流與共感」為核心，採結構化引導，讓每位講師／顧問在輕鬆餐敘中分享教學影響力時刻，
+            凝聚教學價值共識，並留下可延伸運用的文化素材。
+          </p>
+
+          <div class="meta">
+            <span class="chip">👥 <b>規模</b> 20–30 人</span>
+            <span class="chip">🍽️ <b>形式</b> 小型餐敘</span>
+            <span class="chip">🗣️ <b>互動</b> 桌內輪流分享＋對談</span>
+            <span class="chip">🧩 <b>特色</b> 非致詞 / 無投影片</span>
+          </div>
+
+          <div class="quote">
+            目標：避免流於形式性餐會，打造一場兼具溫度與深度的教師節交流聚會。
+          </div>
+        </div>
+
+        <!-- Illustration (inline SVG) -->
+        <div aria-label="Teachers Day illustration" style="display:flex; justify-content:center;">
+          <svg width="360" height="240" viewBox="0 0 360 240" role="img" aria-label="teacher day illustration">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="rgba(194,65,12,.20)"/>
+                <stop offset="1" stop-color="rgba(14,165,164,.16)"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" x2="1" y1="1" y2="0">
+                <stop offset="0" stop-color="rgba(37,99,235,.16)"/>
+                <stop offset="1" stop-color="rgba(255,255,255,.0)"/>
+              </linearGradient>
+            </defs>
+            <!-- background blobs -->
+            <path d="M40,65 C80,10 160,10 190,50 C220,90 300,80 315,130 C330,180 270,225 200,220 C130,215 20,200 20,135 C20,100 20,95 40,65 Z"
+                  fill="url(#g1)" />
+            <path d="M245,30 C290,20 335,55 340,100 C345,145 310,175 270,165 C230,155 215,105 220,75 C225,45 220,35 245,30 Z"
+                  fill="url(#g2)" />
+            <!-- book -->
+            <rect x="88" y="120" rx="12" ry="12" width="170" height="92" fill="rgba(255,255,255,.8)" stroke="rgba(31,41,55,.12)" />
+            <path d="M105 138 H235" stroke="rgba(31,41,55,.18)" stroke-width="2" />
+            <path d="M105 156 H225" stroke="rgba(31,41,55,.14)" stroke-width="2" />
+            <path d="M105 174 H210" stroke="rgba(31,41,55,.12)" stroke-width="2" />
+            <!-- pencil -->
+            <path d="M255 150 L305 100 L320 115 L270 165 Z" fill="rgba(194,65,12,.35)" stroke="rgba(194,65,12,.35)"/>
+            <path d="M305 100 L318 87 L333 102 L320 115 Z" fill="rgba(14,165,164,.30)" stroke="rgba(14,165,164,.30)"/>
+            <path d="M255 150 L270 165" stroke="rgba(31,41,55,.18)" stroke-width="3" />
+            <!-- small star -->
+            <path d="M70 95 L77 110 L94 112 L81 123 L85 140 L70 131 L55 140 L59 123 L46 112 L63 110 Z"
+                  fill="rgba(37,99,235,.25)"/>
+            <!-- ribbon -->
+            <path d="M155 95 C155 80 170 70 185 70 C200 70 215 80 215 95 C215 112 200 122 185 122 C170 122 155 112 155 95 Z"
+                  fill="rgba(255,255,255,.85)" stroke="rgba(31,41,55,.12)"/>
+            <path d="M185 78 L190 90 L203 90 L193 98 L197 110 L185 103 L173 110 L177 98 L167 90 L180 90 Z"
+                  fill="rgba(194,65,12,.30)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT GRID -->
+    <section class="grid">
+
+      <article class="card">
+        <h2>
+          <span class="ico">
+            <!-- icon: flag -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M6 3v18" stroke="rgba(194,65,12,.9)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M6 4h11l-2 4 2 4H6" stroke="rgba(194,65,12,.9)" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          活動緣起與目的
+        </h2>
+        <p>
+          本次教師節活動規劃以「交流與共感」為核心，避免傳統致詞或單向表達形式。
+          透過結構化且輕量的活動設計，使講師／顧問能在餐敘情境中分享教學經驗與影響力時刻，
+          促進彼此理解並凝聚教學價值共識。
+        </p>
+        <div class="hr"></div>
+        <p class="muted">
+          定位：一場兼具溫度與深度的教師節交流聚會，避免流於形式性餐會。
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>
+          <span class="ico teal">
+            <!-- icon: people -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M16 11a4 4 0 1 0-8 0" stroke="rgba(14,165,164,.95)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 21c1.5-4 14.5-4 16 0" stroke="rgba(14,165,164,.95)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          活動形式規劃
+        </h2>
+
+        <ul>
+          <li><span class="pill">人數</span> 約 20–30 人</li>
+          <li><span class="pill">型態</span> 小型餐敘（圓桌或長桌，依場地調整）</li>
+          <li><span class="pill">互動</span> 桌內輪流分享＋引導式對談</li>
+          <li><span class="pill">原則</span> 非致詞型／不使用投影片／人人皆有發言機會</li>
+        </ul>
+
+        <div class="callout">
+          <b>設計重點：</b> 以桌為單位建立安全且可控的交流節奏，確保不冷場、不失焦。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>
+          <span class="ico blue">
+            <!-- icon: compass -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21a9 9 0 1 0-9-9 9 9 0 0 0 9 9Z" stroke="rgba(37,99,235,.95)" stroke-width="2"/>
+              <path d="M14.5 9.5 16 8l-1.5 4.5L8 16l1.5-4.5L16 8" stroke="rgba(37,99,235,.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          核心設計概念
+        </h2>
+
+        <p><b>（一）結構化提問引導</b></p>
+        <p class="muted">
+          以「教學影響力提問」作為分享起點，聚焦教學經驗、價值信念與影響力時刻，
+          使交流自然具備深度，同時降低冷場或失焦風險。
+        </p>
+
+        <div class="hr"></div>
+
+        <p><b>（二）小組分享與主持控場</b></p>
+        <p class="muted">
+          以桌為單位輪流分享，主持人協助控時與轉場，確保節奏穩定、討論平衡。
+        </p>
+
+        <div class="hr"></div>
+
+        <p><b>（三）結尾共創教學價值</b></p>
+        <p class="muted">
+          各桌共同整理一句「今年最在乎的教學價值」，會後彙整成文字或視覺紀錄，作為內部留存與延伸運用。
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>
+          <span class="ico green">
+            <!-- icon: check -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M20 6 9 17l-5-5" stroke="rgba(22,163,74,.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          預期效益與適用情境
+        </h2>
+
+        <p><b>預期效益</b></p>
+        <ul>
+          <li>具實質參與與交流價值，教師節不流於形式</li>
+          <li>強化講師／顧問之間的連結與認同</li>
+          <li>產出具體可留存、可延伸運用的教學價值共識內容</li>
+          <li>設計輕量、控場清楚，整體執行風險低</li>
+        </ul>
+
+        <div class="hr"></div>
+
+        <p><b>適用情境</b></p>
+        <ul>
+          <li>講師／顧問人數規模適中</li>
+          <li>希望活動呈現專業質感與深度交流</li>
+          <li>重視組織文化與教學價值的凝聚，而非單純聚餐</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <footer>
+      <b>補充說明（供內部理解）：</b>
+      本提案先以活動方向與形式進行確認；相關細項（如提問內容、主持流程、視覺呈現方式等）
+      可於方向確認後再行規劃，以確保整體執行效率與彈性。<br/>
+      <span style="display:inline-block;margin-top:6px;">© 教師節活動提案｜內部使用文件</span>
+    </footer>
+
+  </div>
+
+  <script>
+    function copySummary(){
+      const text =
+`教師節活動提案（提交版）｜教學影響力分享夜
+- 目的：以交流與共感為核心，讓講師/顧問分享教學影響力時刻，凝聚教學價值共識並留存文化素材。
+- 規模：20–30人；形式：小型餐敘（圓桌/長桌）；互動：桌內輪流分享＋引導式對談。
+- 原則：非致詞型、不用投影片、人人皆有發言機會；主持控時控場。
+- 結尾：每桌共創一句「今年最在乎的教學價值」，會後可彙整為文字/視覺紀錄。
+- 效益：有參與、有深度、風險低、可留存與延伸運用。`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert("摘要已複製到剪貼簿");
+      }).catch(() => {
+        // fallback
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        alert("摘要已複製到剪貼簿");
+      });
+    }
+  </script>
+</body>
+</html>
